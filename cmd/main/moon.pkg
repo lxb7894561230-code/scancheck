@@ -1,0 +1,9 @@
+import {
+  "lxb7894561230-code/scancheck" @lib,
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/x/fs",
+}
+
+pkgtype(kind: "executable")
