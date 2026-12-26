@@ -1,0 +1,72 @@
+// Generated file, DON'T EDIT IT
+package "lxb7894561230-code/scancheck"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn audit_bytes(Bytes, Contract) -> AuditReport raise
+
+pub fn parse_contract(String) -> Contract raise
+
+// Errors
+#derive(@json.ToJson)
+pub(all) suberror AuditError {
+  InvalidContract(String)
+  InvalidCloud(String)
+}
+
+// Types and methods
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Anchor {
+  point_index : Int32
+  expected_mm : Array[Double]
+}
+
+#derive(@json.ToJson)
+pub(all) struct AnchorResult {
+  point_index : Int32
+  expected_mm : Array[Double]
+  observed_mm : Array[Double]?
+  residual_mm : Double?
+  passed : Bool
+}
+
+#derive(@json.ToJson)
+pub(all) struct AuditReport {
+  status : String
+  source_frame : String
+  target_frame : String
+  source_unit : String
+  point_count : Int32
+  finite_points : Int32
+  invalid_points : Int32
+  outside_points : Int32
+  finite_ratio : Double
+  outside_ratio : Double?
+  observed_min_mm : Array[Double]?
+  observed_max_mm : Array[Double]?
+  anchors : Array[AnchorResult]
+  issues : Array[String]
+  viewpoint_used : Bool
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Contract {
+  source_frame : String
+  target_frame : String
+  source_unit : String
+  rotation_wxyz : Array[Double]
+  translation_mm : Array[Double]
+  bounds_min_mm : Array[Double]
+  bounds_max_mm : Array[Double]
+  min_finite_ratio : Double
+  max_outside_ratio : Double
+  anchor_tolerance_mm : Double
+  anchors : Array[Anchor]
+}
+
+// Type aliases
+
+// Traits
