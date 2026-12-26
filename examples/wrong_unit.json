@@ -1,0 +1,55 @@
+{
+  "source_frame": "camera_A",
+  "target_frame": "workbench",
+  "source_unit": "mm",
+  "rotation_wxyz": [
+    0.7071067811865476,
+    0,
+    0,
+    0.7071067811865476
+  ],
+  "translation_mm": [
+    100,
+    200,
+    300
+  ],
+  "bounds_min_mm": [
+    -110,
+    190,
+    290
+  ],
+  "bounds_max_mm": [
+    110,
+    310,
+    410
+  ],
+  "min_finite_ratio": 1,
+  "max_outside_ratio": 0,
+  "anchor_tolerance_mm": 0.01,
+  "anchors": [
+    {
+      "point_index": 0,
+      "expected_mm": [
+        100,
+        300,
+        300
+      ]
+    },
+    {
+      "point_index": 1,
+      "expected_mm": [
+        -100,
+        200,
+        300
+      ]
+    },
+    {
+      "point_index": 2,
+      "expected_mm": [
+        100,
+        200,
+        300
+      ]
+    }
+  ]
+}
