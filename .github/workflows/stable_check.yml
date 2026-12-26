@@ -12,6 +12,7 @@ jobs:
       - name: Install MoonBit toolchain
         uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
       - run: moon version --all
+      - run: moon update
       - run: moon check --target native --deny-warn
       - run: moon fmt && git diff --exit-code
       - run: moon build --target native
