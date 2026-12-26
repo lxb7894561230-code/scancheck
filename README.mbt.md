@@ -7,6 +7,7 @@ ScanCheck is a read-only engineering preflight for PCD 0.7 point clouds. It chec
 Install the [official MoonBit toolchain](https://www.moonbitlang.com/download). Native CLI verified on Linux x86-64; WSL2 is a possible Windows route but not tested here.
 
 ```sh
+moon update
 moon check --target native --deny-warn
 moon build --target native
 moon test --target native
